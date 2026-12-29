@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products — Humax Pharma</title>
+<meta name="description" content="Explore Humax Pharmaceutical products in skin care, hair care, sun protection, baby care and dermatology.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   HUMAX PHARMA — Design tokens (light theme)
+   ============================================ */
+:root{
+  --ink:#152238;
+  --ink-soft:#4B5768;
+  --paper:#FFFFFF;
+  --paper-dim:#F3F6FB;
+  --border:#E4E9F2;
+  --blue:#1F5FE0;
+  --blue-light:#5B8DEF;
+  --blue-deep:#123F99;
+  --blue-soft:#8FB4F5;
+  --blue-tint:#EAF1FD;
+  --volt:#1FA97E;
+  --volt-tint:#E7F8F1;
+  --coral:#E8483A;
+  --coral-tint:#FDEBE9;
+  --gray:#667085;
+  --white:#FFFFFF;
+
+  --display:'Poppins', sans-serif;
+  --body:'Inter', sans-serif;
+  --mono:'IBM Plex Mono', monospace;
+
+  --max:1240px;
+  --gutter:clamp(20px, 5vw, 64px);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+
+body{
+  margin:0;
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{max-width:100%; display:block;}
+a{color:inherit;}
+
+h1,h2,h3,h4{
+  font-family:var(--display);
+  margin:0;
+  line-height:1.18;
+  letter-spacing:-0.005em;
+  font-weight:500;
+}
+
+p{margin:0;}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--blue);
+}
+.eyebrow::before{
+  content:"";
+  width:8px;height:8px;
+  background:currentColor;
+  border-radius:50%;
+  display:inline-block;
+}
+
+.wrap{max-width:var(--max); margin:0 auto; padding:0 var(--gutter);}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:0.95rem;
+  padding:14px 26px;
+  border-radius:999px;
+  text-decoration:none;
+  border:2px solid transparent;
+  cursor:pointer;
+  transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn:focus-visible{outline:3px solid var(--blue); outline-offset:3px;}
+
+.btn-volt{background:var(--blue); color:var(--paper);}
+.btn-volt:hover{background:#1750bf;}
+
+.btn-outline{background:transparent; color:var(--ink); border-color:var(--border);}
+.btn-outline:hover{border-color:var(--blue); color:var(--blue);}
+
+.btn-ink{background:var(--ink); color:var(--paper);}
+.btn-ink:hover{background:var(--ink-soft);}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky; top:0; z-index:100;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(8px);
+  color:var(--ink);
+  border-bottom:1px solid var(--border);
+}
+
+/* Utility bar (top row) */
+.utility-bar{
+  background:var(--paper-dim);
+  border-bottom:1px solid var(--border);
+}
+.utility-row{
+  display:flex; justify-content:flex-end; align-items:center;
+  height:40px; gap:28px;
+}
+.utility-nav{display:flex; align-items:center; gap:28px;}
+.utility-nav > a{
+  font-size:0.82rem; font-weight:500; color:var(--gray);
+  text-decoration:none; transition:color .15s ease;
+}
+.utility-nav > a:hover{color:var(--blue);}
+.utility-bar .dropdown-toggle{
+  font-size:0.82rem; font-weight:500; color:var(--gray);
+  border-bottom:none; padding:0; gap:5px;
+}
+.utility-bar .dropdown-toggle:hover, .utility-bar .dropdown-toggle[aria-expanded="true"]{color:var(--blue); border-bottom:none;}
+.utility-bar .dropdown-toggle svg{width:10px; height:10px;}
+.utility-bar .dropdown-menu{margin-top:12px;}
+
+/* Main row */
+.site-header .main-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:76px;
+}
+.logo{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.55rem;
+  letter-spacing:-0.01em;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--ink);
+}
+.logo-mark{
+  width:34px; height:34px;
+  border-radius:9px;
+  background:linear-gradient(135deg, var(--blue), var(--volt));
+  flex:none;
+  /* Fallback only — hidden automatically once logo.jpg is present */
+}
+.logo img{height:52px; width:52px; object-fit:cover; border-radius:9px; flex:none;}
+
+.main-nav{display:flex; align-items:center; gap:36px;}
+.main-nav ul{
+  list-style:none; display:flex; align-items:center; gap:32px; margin:0; padding:0;
+}
+.main-nav ul > li{position:relative; display:flex; align-items:center;}
+.main-nav a, .dropdown-toggle{
+  text-decoration:none;
+  font-size:1.05rem;
+  font-weight:700;
+  color:var(--gray);
+  transition:color .15s ease;
+  padding:4px 0;
+  border-bottom:2px solid transparent;
+  background:none; border:none; font-family:var(--body); cursor:pointer;
+  display:flex; align-items:center; gap:6px;
+}
+.main-nav a:hover, .main-nav a[aria-current="page"],
+.dropdown-toggle:hover, .dropdown-toggle[aria-expanded="true"]{
+  color:var(--ink);
+  border-bottom-color:var(--blue);
+}
+.dropdown-toggle svg{width:12px; height:12px; transition:transform .15s ease;}
+.dropdown-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
+
+/* ---------- Search (header) ---------- */
+.search-toggle{
+  background:transparent; border:1px solid transparent; padding:8px 10px; border-radius:10px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; font-size:1rem;
+}
+.site-search{
+  position:fixed; left:50%; transform:translateX(-50%); top:14px; z-index:220; width:min(920px, calc(100% - 48px)); display:none;
+  background:var(--paper); border:1px solid var(--border); padding:10px 12px; border-radius:12px; box-shadow:0 12px 36px rgba(21,34,56,0.12);
+}
+.site-search.open{display:flex; gap:10px; align-items:center;}
+.site-search input{flex:1; border:none; font-size:1rem; padding:10px; outline:none; font-family:var(--body);}
+.site-search .search-close{background:transparent; border:none; font-size:1.5rem; cursor:pointer; color:var(--gray);}
+
+/* Dropdown menu panel */
+.nav-dropdown{position:relative;}
+.dropdown-menu{
+  position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  margin-top:14px;
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:0 12px 28px rgba(21,34,56,0.12);
+  min-width:220px;
+  padding:8px;
+  display:none;
+  z-index:50;
+}
+.nav-dropdown.open .dropdown-menu{display:block;}
+.dropdown-menu a{
+  display:block; padding:10px 14px; border-radius:8px;
+  font-size:0.9rem; font-weight:500; color:var(--ink);
+  text-decoration:none; white-space:nowrap;
+}
+.dropdown-menu a:hover{background:var(--blue-tint); color:var(--blue);}
+
+@media (max-width:960px){
+  .utility-row{justify-content:center; height:auto; padding:10px 0; flex-wrap:wrap; gap:16px 24px;}
+
+  .site-header .main-row{flex-wrap:wrap; height:auto; padding:14px 0; gap:14px 0;}
+  .main-nav{width:100%; flex-wrap:wrap;}
+  .main-nav ul{flex-wrap:wrap; gap:16px 24px; width:100%;}
+  .main-nav .btn{margin-left:auto;}
+
+  .dropdown-menu{
+    left:0; transform:none;
+  }
+}
+
+@media (max-width:560px){
+  .main-nav ul{gap:12px 18px;}
+  .main-nav a, .dropdown-toggle{font-size:0.88rem;}
+  .main-nav .btn{width:100%; justify-content:center;}
+}
+
+
+
+/* ---------- Hero ---------- */
+.hero{
+  background:var(--paper-dim);
+  color:var(--ink);
+  padding:96px 0 64px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ---------- Shop / Product cards ---------- */
+.shop-tabs{display:flex; gap:10px; flex-wrap:wrap;}
+.shop-tabs button{background:transparent; border:1px solid var(--border); padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:600; color:var(--ink-soft);}
+.shop-tabs button:focus-visible{outline:3px solid var(--blue); outline-offset:3px;}
+.shop-tabs button.active{background:var(--blue); color:var(--paper); border-color:transparent;}
+
+.product-list{align-items:start;}
+.product-item{background:var(--paper); border:1px solid var(--border); padding:12px; border-radius:12px; transition:transform .18s ease, box-shadow .18s ease;}
+.product-item:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(21,34,56,0.08);}
+.product-item img{width:100%; height:180px; object-fit:contain; display:block; border-radius:8px; background:var(--paper-dim);}
+.product-item h3{font-size:1rem; margin:10px 0 6px; color:var(--ink);}
+.product-item .price{font-weight:800; color:var(--blue);}
+.product-item .meta{color:var(--gray); font-size:0.95rem;}
+.product-item ul{padding-left:20px; margin:8px 0 0; color:var(--gray); font-size:0.95rem;}
+.product-item li{padding:3px 0;}
+
+@media (max-width:1000px){.product-list{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:600px){.product-list{grid-template-columns:1fr;} .product-item img{height:220px;}}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  right:-140px; top:-140px;
+  width:460px; height:460px;
+  background:radial-gradient(circle, rgba(31,95,224,0.10), transparent 70%);
+  pointer-events:none;
+}
+.hero .eyebrow{margin-bottom:22px;}
+.hero h1{
+  font-size:clamp(2.4rem, 6.2vw, 5.1rem);
+  max-width:16ch;
+  color:var(--ink-soft);
+  font-weight:400;
+}
+.hero h1 mark{
+  background:none;
+  color:var(--blue);
+}
+.hero p.lede{
+  font-size:1.15rem;
+  color:var(--gray);
+  max-width:52ch;
+  margin-top:26px;
+}
+.hero .cta-row{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+
+.page-hero{
+  background:var(--paper-dim);
+  color:var(--ink);
+  padding:74px 0 64px;
+  border-bottom:1px solid var(--border);
+}
+.page-hero .eyebrow{margin-bottom:18px;}
+.page-hero h1{font-size:clamp(2.1rem, 5vw, 3.6rem); max-width:22ch; color:var(--ink-soft); font-weight:400;}
+.page-hero p.lede{color:var(--gray); max-width:56ch; margin-top:18px; font-size:1.05rem;}
+
+/* ---------- Sections ---------- */
+section{padding:88px 0;}
+.section-head{
+  max-width:640px; margin-bottom:56px;
+  border-left:4px solid var(--blue);
+  padding-left:18px;
+}
+.section-head .eyebrow{margin-bottom:16px;}
+.section-head h2{
+  font-size:clamp(1.6rem, 3vw, 2.2rem);
+  font-weight:500;
+  color:var(--ink-soft);
+  letter-spacing:-0.01em;
+}
+.section-head p{margin-top:16px; color:var(--gray); font-size:1.05rem;}
+
+.bg-paper{background:var(--paper);}
+.bg-dim{background:var(--paper-dim);}
+.bg-ink{background:var(--blue-tint); color:var(--ink); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+.bg-ink .section-head p{color:var(--gray);}
+.bg-ink .eyebrow{color:var(--blue);}
+
+/* ---------- Focus area blocks (signature element) ---------- */
+.focus-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:1px;
+  background:var(--border);
+}
+@media (max-width:960px){
+  .focus-grid{grid-template-columns:repeat(2, 1fr);}
+}
+@media (max-width:600px){
+  .focus-grid{grid-template-columns:1fr;}
+}
+.focus-block{
+  min-height:260px;
+  padding:30px 26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  text-decoration:none;
+  color:var(--ink);
+  background:var(--paper);
+  border-top:4px solid var(--accent, var(--blue));
+  transition:padding .2s ease, background .2s ease;
+}
+.focus-block:hover{padding-bottom:38px; background:var(--paper-dim);}
+.focus-block h3{font-size:1.5rem; color:var(--ink-soft); font-weight:500;}
+.focus-block .tag{
+  font-family:var(--mono); font-size:0.72rem;
+  text-transform:uppercase; letter-spacing:0.12em;
+  color:var(--accent, var(--blue));
+  margin-bottom:10px;
+}
+.focus-block p{margin-top:12px; font-size:0.92rem; color:var(--gray); max-width:26ch;}
+
+.focus-1{--accent:var(--blue);}
+.focus-2{--accent:var(--blue-light);}
+.focus-3{--accent:var(--blue-deep);}
+.focus-4{--accent:var(--blue-soft);}
+
+/* ---------- Cards ---------- */
+.card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border);}
+@media (max-width:860px){.card-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.card-grid{grid-template-columns:1fr;}}
+.card{background:var(--paper); padding:36px 30px;}
+.card h4{font-size:1.15rem; margin-bottom:12px; color:var(--ink-soft); font-weight:500;}
+.card p{color:var(--gray); font-size:0.95rem;}
+.card .num{font-family:var(--mono); color:var(--blue); font-size:0.8rem; margin-bottom:14px; display:block;}
+
+/* ---------- Stats ---------- */
+.stat-row{display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--border);}
+.stat{flex:1 1 200px; padding:32px 0; border-right:1px solid var(--border);}
+.stat:last-child{border-right:none;}
+.stat .figure{font-family:var(--display); font-size:2.6rem; color:var(--blue);}
+.stat .label{font-family:var(--mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gray); margin-top:8px;}
+
+/* ---------- Split layout (mission/vision, contact) ---------- */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border);}
+@media (max-width:800px){.split{grid-template-columns:1fr;}}
+.split-block{padding:56px 48px; background:var(--paper);}
+@media (max-width:600px){.split-block{padding:40px 26px;}}
+.split-block h3{font-size:1.6rem; font-weight:500; margin-bottom:18px; color:var(--ink-soft);}
+.split-block p{color:var(--gray); font-size:1rem;}
+.split-blue{border-left:4px solid var(--blue);}
+.split-volt{border-left:4px solid var(--blue-light);}
+
+/* ---------- Values grid ---------- */
+.value-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:40px 32px;}
+@media (max-width:800px){.value-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.value-grid{grid-template-columns:1fr;}}
+.value-item .mark{
+  width:44px; height:44px; border-radius:12px;
+  background:var(--blue-tint); color:var(--blue);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--display); font-weight:700; margin-bottom:18px;
+  border:1px solid var(--border);
+}
+.value-item h4{font-size:1.1rem; margin-bottom:10px;}
+.value-item p{color:var(--gray); font-size:0.94rem;}
+
+/* ---------- Team ---------- */
+.team-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--border);}
+@media (max-width:600px){.team-grid{grid-template-columns:1fr;}}
+.team-card{background:var(--paper); aspect-ratio:16/10; display:flex; align-items:flex-end; padding:26px; position:relative;}
+.team-card .photo-placeholder{
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, var(--ink), var(--ink-soft));
+  /* Replace with client team photo */
+}
+.team-card .caption{position:relative; color:var(--paper);}
+.team-card .caption .eyebrow{color:var(--paper); opacity:0.85; font-size:0.7rem;}
+.team-card .caption h4{font-size:1.2rem; margin-top:6px;}
+
+/* ---------- Core area (multi-block page sections) ---------- */
+.area-block{padding:96px 0; border-bottom:1px solid var(--border);}
+.area-block .wrap{display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center;}
+@media (max-width:800px){.area-block .wrap{grid-template-columns:1fr; gap:36px;}}
+.area-block .index-mark{font-family:var(--mono); font-size:0.85rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gray); margin-bottom:20px;}
+.area-block h2{font-size:clamp(1.8rem,3.6vw,2.6rem); font-weight:500; margin-bottom:22px; color:var(--ink-soft); border-left:4px solid var(--blue); padding-left:18px;}
+.area-block p{font-size:1.05rem; color:var(--gray); max-width:48ch;}
+.area-visual{
+  aspect-ratio:4/3; border-radius:18px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase;
+}
+.area-derm{background:var(--paper);}
+.area-derm .area-visual{background:var(--blue-tint); color:var(--blue); border:1px dashed rgba(31,95,224,0.35);}
+.area-med{background:var(--paper);}
+.area-med .area-visual{background:var(--blue-tint); color:var(--blue-deep); border:1px dashed rgba(18,63,153,0.35);}
+.area-ped{background:var(--paper);}
+.area-ped .area-visual{background:var(--blue-tint); color:var(--blue-light); border:1px dashed rgba(91,141,239,0.35);}
+.area-neuro{background:var(--paper);}
+.area-neuro .area-visual{background:var(--blue-tint); color:var(--blue-deep); border:1px dashed rgba(31,95,224,0.35);}
+
+/* ---------- Contact page ---------- */
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px;}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr; gap:48px;}}
+.contact-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:28px;}
+.contact-list li{border-top:1px solid var(--border); padding-top:22px;}
+.contact-list .eyebrow{margin-bottom:8px;}
+.contact-list .value{font-family:var(--display); font-size:1.3rem; color:var(--ink);}
+
+.form-field{margin-bottom:20px;}
+.form-field label{
+  display:block; font-family:var(--mono); font-size:0.72rem;
+  text-transform:uppercase; letter-spacing:0.1em; color:var(--gray); margin-bottom:8px;
+}
+.form-field input, .form-field textarea{
+  width:100%; border:2px solid var(--border); background:var(--white);
+  border-radius:10px; padding:13px 16px; font-family:var(--body); font-size:0.98rem;
+  color:var(--ink);
+}
+.form-field input:focus, .form-field textarea:focus{
+  outline:none; border-color:var(--blue);
+}
+.form-field textarea{resize:vertical; min-height:120px;}
+
+.map-note{
+  margin-top:28px; padding:20px; border-radius:12px;
+  background:var(--paper-dim); border:1px solid var(--border);
+  font-family:var(--mono); font-size:0.8rem; color:var(--gray);
+}
+
+/* ---------- Media gallery (photo + video tiles) ---------- */
+.media-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:1px;
+  background:var(--border);
+}
+@media (max-width:900px){.media-grid{grid-template-columns:repeat(2,1fr);}}
+
+.photo-tile, .video-tile{
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:var(--paper-dim);
+}
+.photo-tile img{
+  width:100%; height:100%; object-fit:cover;
+}
+.photo-tile::after{
+  content:"";
+  position:absolute; inset:0;
+  mix-blend-mode:multiply;
+  opacity:0.12;
+}
+.photo-tile.tint-blue::after{background:var(--blue);}
+.photo-tile.tint-volt::after{background:var(--volt);}
+.photo-tile.tint-coral::after{background:var(--coral);}
+.photo-tile.tint-ink::after{background:var(--ink);}
+.photo-tile .tile-label{
+  position:absolute; left:16px; bottom:14px; z-index:2;
+  font-family:var(--mono); font-size:0.72rem; text-transform:uppercase;
+  letter-spacing:0.1em; color:var(--paper);
+  background:rgba(21,34,56,0.55);
+  padding:4px 10px; border-radius:999px;
+}
+
+.video-tile{border:1px solid var(--border);}
+.video-tile video{width:100%; height:100%; object-fit:cover; display:block;}
+.video-tile .tile-label{
+  position:absolute; left:16px; top:14px; z-index:2;
+  font-family:var(--mono); font-size:0.72rem; text-transform:uppercase;
+  letter-spacing:0.1em; color:var(--paper);
+  background:rgba(21,34,56,0.65);
+  padding:4px 10px; border-radius:999px;
+  pointer-events:none;
+}
+
+/* Full-bleed banner (About / Core Area pages) */
+.photo-banner{
+  position:relative;
+  aspect-ratio:21/8;
+  overflow:hidden;
+}
+@media (max-width:700px){.photo-banner{aspect-ratio:4/3;}}
+.photo-banner img{width:100%; height:100%; object-fit:cover;}
+.photo-banner::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(21,34,56,0.72), rgba(21,34,56,0.12) 60%);}
+.photo-banner .banner-caption{
+  position:absolute; left:var(--gutter); bottom:28px; z-index:2;
+  color:var(--paper); max-width:32ch;
+}
+.photo-banner .banner-caption .eyebrow{color:var(--paper); opacity:0.9; margin-bottom:10px;}
+.photo-banner .banner-caption h3{font-size:clamp(1.4rem,3vw,2rem);}
+
+/* Core area image swap-in (replaces mono-label placeholder box) */
+.area-visual.has-image{padding:0; border:none; background:none; position:relative; overflow:hidden;}
+.area-visual.has-image img{width:100%; height:100%; object-fit:cover;}
+.area-visual.has-image::after{content:""; position:absolute; inset:0; mix-blend-mode:multiply; opacity:0.14;}
+.area-derm .area-visual.has-image::after{background:var(--blue);}
+.area-med .area-visual.has-image::after{background:var(--blue-deep);}
+.area-ped .area-visual.has-image::after{background:var(--blue-light);}
+.area-neuro .area-visual.has-image::after{background:var(--blue-deep);}
+
+/* Team photos (About page) */
+.team-card img.photo-placeholder{
+  position:absolute; inset:0;
+  width:100%; height:100%; object-fit:cover;
+}
+.team-card::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(21,34,56,0.78), rgba(21,34,56,0.08) 55%);
+}
+.team-card .caption{z-index:2;}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--paper-dim); color:var(--gray); padding:64px 0 32px; border-top:1px solid var(--border);}
+.footer-top{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:48px; border-bottom:1px solid var(--border);}
+@media (max-width:800px){.footer-top{grid-template-columns:1fr 1fr; gap:32px;}}
+@media (max-width:480px){.footer-top{grid-template-columns:1fr;}}
+.footer-top h5{font-family:var(--mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink); margin-bottom:18px;}
+.footer-top ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+.footer-top a{text-decoration:none; color:var(--gray); font-size:0.92rem;}
+.footer-top a:hover{color:var(--blue);}
+.footer-brand .logo{margin-bottom:16px; color:var(--ink);}
+.footer-brand p{font-size:0.9rem; max-width:32ch; color:var(--gray);}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:28px; flex-wrap:wrap; gap:12px; font-size:0.82rem;}
+.social-row{display:flex; gap:14px;}
+.social-row a{
+  width:36px; height:36px; border-radius:50%; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; text-decoration:none;
+  color:var(--gray); font-size:0.85rem; transition:border-color .15s ease, color .15s ease;
+}
+.social-row a:hover{border-color:var(--blue); color:var(--blue);}
+
+.skip-link{
+  position:absolute; left:-999px; top:0; background:var(--blue); color:var(--paper);
+  padding:12px 18px; z-index:200; border-radius:0 0 8px 0;
+}
+.skip-link:focus{left:0;}
+
+/* ---------- Heading bar (left accent rule) ---------- */
+.heading-bar{
+  display:flex; align-items:center; gap:16px;
+  border-left:4px solid var(--blue);
+  padding-left:18px;
+  margin-bottom:40px;
+}
+.heading-bar h2{
+  font-size:clamp(1.6rem, 3vw, 2.2rem);
+  font-weight:500;
+  color:var(--ink-soft);
+  letter-spacing:-0.01em;
+}
+
+/* ---------- Highlight split (tint text + photo overlay) ---------- */
+.highlight-split{display:grid; grid-template-columns:1fr 1.3fr; gap:2px; background:var(--border);}
+@media (max-width:800px){.highlight-split{grid-template-columns:1fr;}}
+.highlight-text{background:var(--paper-dim); padding:48px 40px; display:flex; align-items:center; border-bottom:3px solid var(--blue);}
+.highlight-text p{color:var(--gray); font-size:1.05rem; line-height:1.75;}
+.highlight-photo{position:relative; min-height:320px; overflow:hidden;}
+.highlight-photo img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+.highlight-photo::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(21,34,56,0.15), rgba(21,34,56,0.8));}
+.highlight-caption{position:relative; z-index:2; color:var(--paper); padding:40px; display:flex; flex-direction:column; justify-content:flex-end; height:100%;}
+.highlight-caption h3{font-size:clamp(1.3rem, 2.6vw, 1.7rem); font-weight:500; display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit;}
+.highlight-caption h3 svg{width:20px; height:20px; flex:none;}
+.highlight-caption p{margin-top:12px; color:rgba(255,255,255,0.85); font-size:0.98rem; max-width:46ch;}
+
+/* ---------- Info card grid (photo + read more) ---------- */
+.info-card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
+@media (max-width:860px){.info-card-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.info-card-grid{grid-template-columns:1fr;}}
+.info-card img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; margin-bottom:20px;}
+.info-card h4{font-size:1.25rem; font-weight:500; color:var(--ink-soft); margin-bottom:10px;}
+.info-card p{color:var(--gray); font-size:0.95rem; margin-bottom:14px; line-height:1.6;}
+.read-more{color:var(--blue); font-weight:600; font-size:0.92rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
+.read-more svg{width:14px; height:14px;}
+.read-more:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap main-row">
+    <a class="logo" href="humax.html">
+      <img src="logo.jpg" alt="Humax Pharma logo">
+      Humax Pharma
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="mission-vision.html">Mission &amp; Vision</a></li>
+        <li><a href="products.html" aria-current="page">Our Products</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+      <button class="search-toggle" id="search-toggle" aria-expanded="false" aria-controls="site-search">🔍</button>
+  </div>
+    <div class="site-search" id="site-search" aria-hidden="true">
+      <input id="site-search-input" type="search" placeholder="Search products, pages, topics..." aria-label="Site search">
+      <button class="search-close" aria-label="Close search">×</button>
+    </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Products</span>
+      <h1>Our products in skin and hair care.</h1>
+      <p class="lede">Explore Humax Pharmaceutical's dermatology, skin care, hair care and pediatric dermatology products.</p>
+    </div>
+  </section>
+
+  <!-- Product catalogue -->
+  <section class="bg-paper">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Product Range</span>
+        <h2>Explore products by category</h2>
+        <p>Select a main category to explore the products in our portfolio.</p>
+      </div>
+
+      <div style="margin-bottom:18px; display:flex; flex-direction:column; gap:12px;">
+        <div class="shop-tabs" role="group" aria-label="Product categories">
+          <button data-cat="all" class="active" aria-pressed="true">All Products</button>
+          <button data-cat="sun-protection">Sun Protection</button>
+          <button data-cat="moisturizers">Moisturizers</button>
+          <button data-cat="baby-care">Baby Care</button>
+          <button data-cat="hair-care">Hair Care</button>
+          <button data-cat="foot-care">Foot Care &amp; PPK</button>
+          <button data-cat="face-wash">Face Wash</button>
+          <button data-cat="skin-lightening">Skin Lightening</button>
+          <button data-cat="antifungals">Antifungals</button>
+          <button data-cat="soaps">Soaps</button>
+          <button data-cat="topical-steroids">Topical Steroids</button>
+          <button data-cat="cleansers">Cleansers</button>
+          <button data-cat="corn-warts">Corn &amp; Wart Care</button>
+          <button data-cat="antibiotic">Antibiotic</button>
+          <button data-cat="anti-itch">Anti-itch</button>
+        </div>
+      </div>
+
+      <div class="product-list" style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px;">
+        <article class="product-item" data-cat="foot-care">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/10%20KerazPP.jpg.jpeg" alt="Keraz PP keratolytic and moisturizer"></div>
+          <p class="meta">Foot Care &amp; PPK</p><h3>Keratolytic + Moisturizer</h3>
+          <p class="meta">Salicylic acid, glycolic acid, sodium lactate, urea, light liquid paraffin, glycerin and propylene glycol</p>
+          <p class="price">₹423.50</p><p class="meta">50 g</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=keratolytic-moisturizer">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="face-wash">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/06%20CureOglow.jpg.jpeg" alt="CureOglow skin brightening and rejuvenating face wash"></div>
+          <p class="meta">Face Wash</p><h3>Skin Brightening &amp; Rejuvenating Face Wash</h3>
+          <p class="meta">Glycolic acid, salicylic acid, glycerin and vitamin E</p>
+          <p class="price">₹438.90</p><p class="meta">150 ml</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=brightening-face-wash">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="skin-lightening">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/09%20Unge.jpg.jpeg" alt="Skin lightening cream"></div>
+          <p class="meta">Skin Lightening</p><h3>Skin Lightening Cream</h3>
+          <p class="meta">Niacinamide, zinc PCA, silymarin, Ptero White, tetrahydrocurcumin, glycolic acid and ascorbic acid</p>
+          <p class="price">₹599</p><p class="meta">30 g</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=skin-lightening-cream">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="cleansers">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/07%20Humax%20Cleansing%20Lotion.jpg.jpeg" alt="Humax cleansing lotion"></div>
+          <p class="meta">Cleansers</p><h3>Humax Cleansing Lotion</h3>
+          <p class="meta">Composition and size not provided</p><p class="meta">Price on enquiry</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=humax-cleansing-lotion">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="antifungals">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/15%20Naftate.jpg.jpeg" alt="Tolnaftate cream"></div>
+          <p class="meta">Antifungals</p><h3>Tolnaftate Cream</h3>
+          <p class="meta">Tolnaftate</p><p class="price">₹121.88</p><p class="meta">50 g</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=tolnaftate-cream">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="antifungals">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/16%20Amrolnus.jpg.jpeg" alt="Amorolfine cream"></div>
+          <p class="meta">Antifungals</p><h3>Amorolfine Cream</h3>
+          <p class="meta">Amorolfine</p><p class="price">₹128.70</p><p class="meta">15 g</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=amorolfine-cream">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="antifungals">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="Darmatology.png" alt="Terbinafine 250 mg tablet"></div>
+          <p class="meta">Antifungals</p><h3>Terbinafine 250 mg Tablet</h3>
+          <p class="meta">Terbinafine 250 mg</p><p class="price">₹123.75</p><p class="meta">Pack size not specified</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=terbinafine-tablet">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="soaps">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/19%20Saponi%20Soap.jpg.jpeg" alt="Ketoconazole 2% soap"></div>
+          <p class="meta">Soaps</p><h3>Ketoconazole 2% Soap</h3>
+          <p class="meta">Ketoconazole 2%</p><p class="price">₹155</p><p class="meta">75 g</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=ketoconazole-soap">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="soaps">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/23.SALIZOIC%20T.png" alt="Salizoic T antibacterial bar"></div>
+          <p class="meta">Soaps</p><h3>Salizoic T Antibacterial Bar</h3>
+          <p class="meta">Triclosan, tea tree oil, aloe vera and glycerin</p>
+          <p class="meta">75 g · Price not provided</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=salizoic-t-bar">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="soaps">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/21%20Humax%20Baby%20Soap.jpg.jpeg" alt="Moisturizing bar"></div>
+          <p class="meta">Soaps</p><h3>Moisturizing Bar</h3>
+          <p class="meta">Vitamin C, almond oil, shea butter, honey and glycerin</p>
+          <p class="price">₹155.72</p><p class="meta">75 g</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=moisturizing-bar">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="topical-steroids">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/18%20Desnide%20CREAM.jpg.jpeg" alt="Desnide cream"></div>
+          <p class="meta">Topical Steroids</p><h3>Desnide Cream</h3>
+          <p class="price">₹145.20</p><p class="meta">10 g</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=desnide-cream">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="topical-steroids">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/17%20Desnide%20lOTION.jpg.jpeg" alt="Desnide lotion"></div>
+          <p class="meta">Topical Steroids</p><h3>Desnide Lotion</h3>
+          <p class="price">₹140.63</p><p class="meta">30 ml</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=desnide-lotion">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="corn-warts">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/13%20Salilac.jpg.jpeg" alt="Salilac"></div>
+          <p class="meta">Corn &amp; Wart Care</p><h3>Salilac</h3>
+          <p class="meta">Composition and size not provided</p><p class="meta">Price on enquiry</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=salilac">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="antibiotic">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/14%20Galdox.jpg.jpeg" alt="Galdox"></div>
+          <p class="meta">Antibiotic</p><h3>Galdox LB</h3>
+          <p class="meta">Composition and size not provided</p><p class="meta">Price on enquiry</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=galdox-lb">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="anti-itch">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="Darmatology.png" alt="Dermatology care"></div>
+          <p class="meta">Anti-itch</p><h3>Humax AI</h3>
+          <p class="meta">Composition and size not provided</p><p class="meta">Price on enquiry</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=humax-ai">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="anti-itch">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="Darmatology.png" alt="Dermatology care"></div>
+          <p class="meta">Anti-itch</p><h3>Umax L</h3>
+          <p class="meta">Composition and size not provided</p><p class="meta">Price on enquiry</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=umax-l">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="sun-protection">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/04%20Eras%20Bella%20Gold.jpg.jpeg" alt="Eres Bella Gold Gel"></div>
+          <p class="meta">Sun Protection</p><h3>Eres Bella Gold Gel</h3>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="contact.html">Enquire</a></div>
+        </article>
+        <article class="product-item" data-cat="sun-protection">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/05%20Eras%20Bella.jpg.jpeg" alt="Eres Bella Lotion"></div>
+          <p class="meta">Sun Protection</p><h3>Eres Bella Lotion</h3>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="contact.html">Enquire</a></div>
+        </article>
+        <article class="product-item" data-cat="moisturizers">
+          <a href="product.html?product=ultralight-moisturizer" aria-label="View Ultralight Moisturizing Cream and Lotion">
+            <img src="humaxproduct%20%20images/1.Utralight%20moisturizing%20cream%20and%20Lotion%20%20Creamides%201,3,6,Hyaluronic%20Acid,%20Niacinamide,%20shea%20butter,%20Cocoa%20butter150%20ml,%20150%20gm549-.jpeg.jpeg" alt="Ultralight moisturizing cream and lotion">
+          </a>
+          <p class="meta">Moisturizers</p><h3>Ultralight Moisturizing Cream &amp; Lotion</h3>
+          <p class="meta">Ceramides 1, 3 &amp; 6, hyaluronic acid, niacinamide, shea butter and cocoa butter</p>
+          <p class="price">₹549</p>
+          <p class="meta">150 ml lotion · 150 g cream</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=ultralight-moisturizer">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="moisturizers">
+          <a href="product.html?product=humax-soft-emollient" aria-label="View Humax Soft Emollient Cream and Lotion">
+            <img src="humaxproduct%20%20images/02%20Humax%20Soft.jpg.jpeg" alt="Humax Soft emollient cream and lotion">
+          </a>
+          <p class="meta">Moisturizers</p><h3>Humax Soft Emollient Cream &amp; Lotion</h3>
+          <p class="meta">White soft paraffin, light liquid paraffin and 15% glycerin</p>
+          <p class="price">₹280</p>
+          <p class="meta">100 ml lotion · 150 g cream</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=humax-soft-emollient">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="moisturizers">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="Darmatology.png" alt="Moisturizing skin care"></div>
+          <p class="meta">Moisturizers</p><h3>Humax Pro Lotion</h3>
+          <p class="meta">Composition and size not provided</p><p class="meta">Price on enquiry</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=humax-pro-lotion">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="baby-care">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/20%20Humax%20Baby.jpg.jpeg" alt="Humax Baby moisturizing cream and lotion"></div>
+          <p class="meta">Baby Care</p><h3>Baby Moisturizing Cream &amp; Lotion</h3>
+          <p class="meta">Oat milk extract, ceramides 1, 3 &amp; 6, shea butter, cocoa butter and almond oil</p>
+          <p class="price">₹399</p><p class="meta">100 ml lotion · 100 g cream</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=baby-moisturizer">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="baby-care">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/21%20Humax%20Baby%20Soap.jpg.jpeg" alt="Baby syndet moisturizing bar"></div>
+          <p class="meta">Baby Care</p><h3>Baby Syndet Moisturizing Bar</h3>
+          <p class="meta">Vitamin C, goat milk extract, shea butter, almond milk and saffron</p>
+          <p class="price">₹143</p><p class="meta">50 g</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=baby-syndet-bar">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="baby-care">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/22%20Humax%20Baby%20Oil.jpg.jpeg" alt="Humax Baby massage oil"></div>
+          <p class="meta">Baby Care</p><h3>Baby Massage Oil</h3>
+          <p class="meta">Extra virgin coconut oil</p><p class="price">₹290</p><p class="meta">200 ml</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=baby-massage-oil">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="hair-care">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/08%20Trichonus.jpg.jpeg" alt="Trichonus hair serum"></div>
+          <p class="meta">Hair Care</p><h3>Hair Growth &amp; Anti-Hairfall Serum</h3>
+          <p class="meta">Capixyl, Redensyl, Follicusion, Procapil, Anagain and Baicapil</p>
+          <p class="price">₹1,399</p><p class="meta">50 ml</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=hair-growth-serum">View details</a></div>
+        </article>
+        <article class="product-item" data-cat="hair-care">
+          <div style="position:relative; border-radius:12px; overflow:hidden;"><img src="humaxproduct%20%20images/12%20Saponi%20Shampoo.jpg.jpeg" alt="Saponi anti-dandruff shampoo"></div>
+          <p class="meta">Hair Care</p><h3>Anti-Dandruff Shampoo</h3>
+          <p class="meta">Ketoconazole, ZPTO, piroctone olamine, Ichthyol Pale and D-Panthenol</p>
+          <p class="price">₹399</p><p class="meta">100 ml</p>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;"><a class="btn btn-outline" href="product.html?product=anti-dandruff-shampoo">View details</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  
+
+  <section class="bg-dim">
+    <div class="wrap">
+      <div class="heading-bar"><h2>Looking for a specific product?</h2></div>
+      <p style="color:var(--gray); max-width:60ch; margin-bottom:28px;">For product information, please contact Humax Pharmaceutical directly.</p>
+      <a class="btn btn-ink" href="contact.html">Request Product Info</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="humax.html">
+          <img src="logo.jpg" alt="Humax Pharma logo">
+          Humax Pharma
+        </a>
+        <p>Evidence-based dermatology, skin care, hair care and pediatric dermatology solutions.</p>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="humax.html">Home</a></li>
+          <li><a href="about.html">What We're About</a></li>
+          <li><a href="who-we-are.html#awards">Awards &amp; Recognition</a></li>
+          <li><a href="who-we-are.html#sustainability">Sustainability &amp; CSR</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Join Us</h5>
+        <ul>
+          <li><a href="join-team.html#life">Life at Humax</a></li>
+          <li><a href="join-team.html#culture">Work Culture</a></li>
+          <li><a href="join-team.html#careers">Careers</a></li>
+          <li><a href="news-features.html">News &amp; Features</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Humax Pharmaceutical Pvt. Ltd.</span>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>// Dropdown menus (Join Our Team, Who We Are)
+document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+  const toggle = dropdown.querySelector('.dropdown-toggle');
+  if (!toggle) return;
+
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = dropdown.classList.contains('open');
+    // Close all other open dropdowns first
+    document.querySelectorAll('.nav-dropdown.open').forEach(other => {
+      if (other !== dropdown) {
+        other.classList.remove('open');
+        const otherToggle = other.querySelector('.dropdown-toggle');
+        if (otherToggle) otherToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    dropdown.classList.toggle('open', !isOpen);
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+});
+
+// Close any open dropdown when clicking outside
+document.addEventListener('click', () => {
+  document.querySelectorAll('.nav-dropdown.open').forEach(dropdown => {
+    dropdown.classList.remove('open');
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// Close dropdowns on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.nav-dropdown.open').forEach(dropdown => {
+      dropdown.classList.remove('open');
+      const toggle = dropdown.querySelector('.dropdown-toggle');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+});
+
+// Contact form — submits to the Flask /contact route (only present on contact.html)
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = contactForm.querySelector('button[type="submit"]');
+    const original = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm)
+      });
+      if (response.ok) {
+        btn.textContent = 'Message sent';
+        contactForm.reset();
+      } else {
+        btn.textContent = 'Something went wrong — try again';
+      }
+    } catch (err) {
+      btn.textContent = 'Could not send — try again';
+    }
+
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.disabled = false;
+    }, 2600);
+  });
+}
+</script>
+
+<script>
+// Header search toggle (simple open/close)
+document.addEventListener('DOMContentLoaded', function(){
+  const toggle = document.getElementById('search-toggle');
+  const search = document.getElementById('site-search');
+  const input = document.getElementById('site-search-input');
+  const close = search ? search.querySelector('.search-close') : null;
+  if (!toggle || !search) return;
+
+  function openSearch(){
+    search.classList.add('open');
+    search.setAttribute('aria-hidden','false');
+    toggle.setAttribute('aria-expanded','true');
+    setTimeout(()=> input && input.focus(), 80);
+  }
+  function closeSearch(){
+    search.classList.remove('open');
+    search.setAttribute('aria-hidden','true');
+    toggle.setAttribute('aria-expanded','false');
+  }
+
+  toggle.addEventListener('click', ()=>{
+    if (search.classList.contains('open')) closeSearch(); else openSearch();
+  });
+  if (close) close.addEventListener('click', closeSearch);
+  document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') closeSearch(); });
+});
+</script>
+
+<script>
+// Shop tabs filter
+document.addEventListener('DOMContentLoaded', function(){
+  const tabs = document.querySelectorAll('.shop-tabs button');
+  const items = document.querySelectorAll('.product-item');
+  const searchInput = document.getElementById('site-search-input');
+  if (!tabs.length || !items.length) return;
+  function setActiveTab(selectedTab){
+    tabs.forEach(tab => {
+      const active = tab === selectedTab;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  const requestedCategory = new URLSearchParams(window.location.search).get('category');
+  if (requestedCategory) {
+    const categoryAliases = {'foot-care-ppk': 'foot-care'};
+    const category = categoryAliases[requestedCategory] || requestedCategory;
+    const requestedTab = Array.from(tabs).find(tab => tab.getAttribute('data-cat') === category);
+    if (requestedTab) setActiveTab(requestedTab);
+  }
+  setActiveTab(document.querySelector('.shop-tabs button.active') || tabs[0]);
+
+  function applyFilter(){
+    const active = document.querySelector('.shop-tabs button.active');
+    const cat = active ? active.getAttribute('data-cat') : tabs[0].getAttribute('data-cat');
+    const q = searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : '';
+    items.forEach(it => {
+      const itCat = it.getAttribute('data-cat');
+      const okCat = cat === 'all' || itCat === cat;
+      const okSearch = !q || it.textContent.toLowerCase().includes(q);
+      it.style.display = (okCat && okSearch) ? '' : 'none';
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      setActiveTab(tab);
+      applyFilter();
+    });
+  });
+
+  if (searchInput){
+    searchInput.addEventListener('input', () => applyFilter());
+  }
+
+  // initial
+  applyFilter();
+});
+</script>
+
+</body>
+</html>

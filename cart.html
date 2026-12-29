@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Review your Humax Pharma cart and securely pay online.">
+<title>Your Cart — Humax Pharma</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{--ink:#152238;--ink-soft:#4b5768;--paper:#fff;--paper-dim:#f3f6fb;--border:#e4e9f2;--blue:#1f5fe0;--volt:#4f982f;--gray:#667085;--body:'Inter',sans-serif;--display:'Poppins',sans-serif;}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+button,input,textarea{font:inherit;}
+.site-header{height:74px;border-bottom:1px solid var(--border);background:var(--paper);}
+.header-inner{max-width:1180px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font:600 1.15rem var(--display);text-decoration:none;}
+.brand img{width:42px;height:42px;object-fit:contain;}
+.header-links{display:flex;gap:24px;color:var(--ink-soft);font-size:.92rem;}
+.header-links a{text-decoration:none;}
+.wrap{width:min(1060px,calc(100% - 40px));margin:auto;}
+main{padding:42px 0 80px;}
+h1{margin:0;font:500 clamp(1.8rem,4vw,2.5rem) var(--display);}
+.lede{margin:8px 0 28px;color:var(--gray);}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,.7fr);gap:24px;align-items:start;}
+.panel{padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--paper);}
+.panel h2{margin:0 0 18px;font:500 1.25rem var(--display);}
+.cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px 0;border-top:1px solid var(--border);}
+.cart-item:first-child{padding-top:0;border-top:0;}
+.item-title{font-weight:600;}
+.item-variant,.item-price{color:var(--gray);font-size:.92rem;}
+.item-controls{display:flex;align-items:center;gap:8px;}
+.quantity{width:66px;padding:8px;border:1px solid var(--border);border-radius:8px;}
+.remove{padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--ink-soft);cursor:pointer;}
+.summary-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border);}
+.summary-total{font-weight:700;font-size:1.08rem;}
+.field{display:grid;gap:6px;margin:12px 0;}
+.field label{font-size:.88rem;font-weight:600;}
+.field input,.field textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;color:var(--ink);background:#fff;}
+.field textarea{min-height:78px;resize:vertical;}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+.button{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:16px;padding:12px 18px;border:0;border-radius:999px;background:var(--volt);color:white;font-weight:700;cursor:pointer;}
+.button:disabled{opacity:.6;cursor:wait;}
+.notice{min-height:24px;margin-top:12px;color:var(--ink-soft);font-size:.9rem;}
+.empty{text-align:center;padding:36px 12px;color:var(--gray);}
+.empty a{display:inline-block;margin-top:14px;color:var(--blue);font-weight:600;}
+.security-note{margin-top:14px;color:var(--gray);font-size:.82rem;}
+.hidden{display:none!important;}
+@media(max-width:760px){.site-header{height:64px;}.header-inner{padding:0 16px;}.brand img{width:36px;height:36px;}.header-links{gap:14px;font-size:.84rem;}.wrap{width:min(100% - 32px,560px);}main{padding:28px 0 48px;}.layout{grid-template-columns:1fr;}.panel{padding:20px;}}
+@media(max-width:420px){.field-grid{grid-template-columns:1fr;}.cart-item{grid-template-columns:1fr;}.item-controls{justify-content:flex-start;}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="humax.html"><img src="logo.jpg" alt="">Humax</a>
+    <nav class="header-links" aria-label="Main navigation">
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Your cart</h1>
+  <p class="lede">Review your items and enter delivery details to continue to secure payment.</p>
+  <div id="empty-cart" class="panel empty hidden">Your cart is empty.<br><a href="products.html">Browse products</a></div>
+  <div id="cart-layout" class="layout">
+    <section class="panel" aria-labelledby="items-heading">
+      <h2 id="items-heading">Items</h2>
+      <div id="cart-items"></div>
+      <div class="summary-row summary-total"><span>Estimated total</span><span id="cart-total">₹0.00</span></div>
+      <p class="security-note">Final amount is recalculated by the server before Razorpay checkout.</p>
+    </section>
+    <form class="panel" id="checkout-form">
+      <h2>Delivery details</h2>
+      <div class="field"><label for="customer-name">Full name</label><input id="customer-name" name="name" autocomplete="name" required maxlength="240"></div>
+      <div class="field"><label for="customer-email">Email</label><input id="customer-email" name="email" type="email" autocomplete="email" required maxlength="240"></div>
+      <div class="field"><label for="customer-phone">Phone</label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20"></div>
+      <div class="field"><label for="customer-address">Delivery address</label><textarea id="customer-address" name="address" autocomplete="street-address" required maxlength="240"></textarea></div>
+      <div class="field-grid">
+        <div class="field"><label for="customer-city">City</label><input id="customer-city" name="city" autocomplete="address-level2" required maxlength="240"></div>
+        <div class="field"><label for="customer-state">State</label><input id="customer-state" name="state" autocomplete="address-level1" required maxlength="240"></div>
+      </div>
+      <div class="field"><label for="customer-pin">6-digit PIN code (India)</label><input id="customer-pin" name="postal_code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="postal-code" required maxlength="6"></div>
+      <button class="button" id="pay-button" type="submit">Continue to Razorpay</button>
+      <p class="security-note">Card and payment credentials are collected by Razorpay. Humax does not receive or store card details.</p>
+    </form>
+  </div>
+  <p class="notice" id="checkout-status" role="status" aria-live="polite"></p>
+</main>
+<script>
+const cartKey = 'humaxCart';
+const cartItems = document.getElementById('cart-items');
+const checkoutForm = document.getElementById('checkout-form');
+const checkoutStatus = document.getElementById('checkout-status');
+const payButton = document.getElementById('pay-button');
+
+function readCart() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(cartKey) || '[]');
+    if (!Array.isArray(saved) || saved.some((item) => (
+      !item
+      || typeof item.productId !== 'string'
+      || typeof item.title !== 'string'
+      || typeof item.variant !== 'string'
+      || !Number.isInteger(item.quantity)
+      || item.quantity < 1
+      || item.quantity > 20
+      || !Number.isFinite(item.price)
+      || item.price <= 0
+    ))) {
+      throw new Error('Invalid saved cart');
+    }
+    return saved;
+  } catch (error) {
+    checkoutStatus.textContent = 'Your saved cart could not be read. Remove the invalid cart data and add products again.';
+    return [];
+  }
+}
+
+function formatPrice(price) {
+  return new Intl.NumberFormat('en-IN', {style: 'currency', currency: 'INR'}).format(price);
+}
+
+function renderCart() {
+  const items = readCart();
+  const empty = items.length === 0;
+  document.getElementById('empty-cart').classList.toggle('hidden', !empty);
+  document.getElementById('cart-layout').classList.toggle('hidden', empty);
+  cartItems.replaceChildren();
+  let total = 0;
+  items.forEach((item, index) => {
+    total += item.price * item.quantity;
+    const row = document.createElement('article');
+    row.className = 'cart-item';
+    const description = document.createElement('div');
+    const title = document.createElement('div');
+    title.className = 'item-title';
+    title.textContent = item.title;
+    const variant = document.createElement('div');
+    variant.className = 'item-variant';
+    variant.textContent = item.variant;
+    const price = document.createElement('div');
+    price.className = 'item-price';
+    price.textContent = `${formatPrice(item.price)} each`;
+    description.append(title, variant, price);
+
+    const controls = document.createElement('div');
+    controls.className = 'item-controls';
+    const quantity = document.createElement('input');
+    quantity.className = 'quantity';
+    quantity.type = 'number';
+    quantity.min = '1';
+    quantity.max = '20';
+    quantity.value = String(item.quantity);
+    quantity.setAttribute('aria-label', `Quantity for ${item.title}`);
+    quantity.addEventListener('change', () => {
+      const next = Number.parseInt(quantity.value, 10);
+      if (!Number.isInteger(next) || next < 1 || next > 20) {
+        quantity.value = String(items[index].quantity);
+        checkoutStatus.textContent = 'Choose a quantity between 1 and 20.';
+        return;
+      }
+      items[index].quantity = next;
+      window.localStorage.setItem(cartKey, JSON.stringify(items));
+      renderCart();
+    });
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove';
+    remove.textContent = 'Remove';
+    remove.setAttribute('aria-label', `Remove ${item.title}`);
+    remove.addEventListener('click', () => {
+      items.splice(index, 1);
+      window.localStorage.setItem(cartKey, JSON.stringify(items));
+      renderCart();
+    });
+    controls.append(quantity, remove);
+    row.append(description, controls);
+    cartItems.appendChild(row);
+  });
+  document.getElementById('cart-total').textContent = formatPrice(total);
+}
+
+checkoutForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const items = readCart();
+  if (!items.length) return;
+  if (typeof window.Razorpay !== 'function') {
+    checkoutStatus.textContent = 'Razorpay Checkout could not be loaded. Check your connection and try again.';
+    return;
+  }
+
+  payButton.disabled = true;
+  checkoutStatus.textContent = 'Creating your secure payment order...';
+  const formData = new FormData(checkoutForm);
+  const customer = Object.fromEntries(formData.entries());
+  const orderItems = items.map((item) => ({
+    product_id: item.productId,
+    variant: item.variant,
+    quantity: item.quantity,
+  }));
+
+  try {
+    const orderResponse = await fetch('/api/razorpay/order', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({items: orderItems, customer}),
+    });
+    const order = await orderResponse.json();
+    if (!orderResponse.ok) throw new Error(order.error || 'Could not create the payment order.');
+
+    checkoutStatus.textContent = `Opening Razorpay for ${formatPrice(order.amount / 100)}...`;
+    const checkout = new window.Razorpay({
+      key: order.key_id,
+      amount: order.amount,
+      currency: order.currency,
+      name: 'Humax Pharmaceutical',
+      description: 'Humax product order',
+      order_id: order.order_id,
+      prefill: {
+        name: order.customer.name,
+        email: order.customer.email,
+        contact: order.customer.phone,
+      },
+      handler: async (payment) => {
+        checkoutStatus.textContent = 'Verifying your payment...';
+        try {
+          const verificationResponse = await fetch('/api/razorpay/verify', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payment),
+          });
+          const verification = await verificationResponse.json();
+          if (!verificationResponse.ok) throw new Error(verification.error || 'Payment verification failed.');
+          window.localStorage.removeItem(cartKey);
+          renderCart();
+          checkoutStatus.textContent = `Payment received. Your order reference is ${verification.order_id}.`;
+        } catch (error) {
+          checkoutStatus.textContent = `${error.message} Contact Humax with payment reference ${payment.razorpay_payment_id}.`;
+        } finally {
+          payButton.disabled = false;
+        }
+      },
+      modal: {
+        ondismiss: () => {
+          checkoutStatus.textContent = 'Payment was cancelled. Your cart is unchanged.';
+          payButton.disabled = false;
+        },
+      },
+      theme: {color: '#1f5fe0'},
+    });
+    checkout.on('payment.failed', (event) => {
+      checkoutStatus.textContent = event.error.description || 'Payment failed. Your cart is unchanged.';
+      payButton.disabled = false;
+    });
+    checkout.open();
+  } catch (error) {
+    checkoutStatus.textContent = error.message || 'Checkout could not start. Please try again.';
+    payButton.disabled = false;
+  }
+});
+
+renderCart();
+</script>
+</body>
+</html>

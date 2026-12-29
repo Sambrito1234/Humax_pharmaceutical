@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Mission &amp; Vision — Humax Pharma</title>
+  <meta name="description" content="Discover the mission and vision that guide Humax Pharma's work in dermatology, skin care and hair care.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#152238; --ink-soft:#4B5768; --paper:#FFFFFF; --paper-dim:#F3F6FB;
+      --border:#E4E9F2; --blue:#1F5FE0; --blue-light:#5B8DEF; --blue-tint:#EAF1FD;
+      --gray:#667085; --display:'Poppins',sans-serif; --body:'Inter',sans-serif;
+      --mono:'IBM Plex Mono',monospace; --max:1240px; --gutter:clamp(20px,5vw,64px);
+    }
+    *,*::before,*::after{box-sizing:border-box;}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;}
+    a{color:inherit;}
+    h1,h2,p{margin:0;}
+    h1,h2{font-family:var(--display);line-height:1.18;font-weight:500;}
+    .wrap{width:min(100%,calc(var(--max) + var(--gutter)*2));margin:auto;padding:0 var(--gutter);}
+    .skip-link{position:absolute;left:-9999px;top:8px;background:var(--paper);padding:10px;z-index:10;}
+    .skip-link:focus{left:8px;}
+    .site-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);}
+    .header-row{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 1.1rem var(--display);}
+    .logo img{width:48px;height:48px;object-fit:cover;border-radius:9px;}
+    .main-nav ul{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;padding:0;margin:0;}
+    .main-nav a{text-decoration:none;font-size:.95rem;}
+    .main-nav a:hover,.main-nav a[aria-current="page"]{color:var(--blue);}
+    .eyebrow{display:inline-block;color:var(--blue);font:500 .76rem var(--mono);letter-spacing:.14em;text-transform:uppercase;}
+    .hero{padding:clamp(72px,11vw,140px) 0;background:linear-gradient(135deg,var(--paper-dim),var(--blue-tint));}
+    .hero .eyebrow{margin-bottom:20px;}
+    .hero h1{max-width:15ch;font-size:clamp(2.4rem,6vw,4.6rem);}
+    .hero p{max-width:64ch;margin-top:24px;color:var(--gray);font-size:1.08rem;}
+    .purpose{padding:clamp(64px,9vw,108px) 0;}
+    .purpose-heading{max-width:680px;margin-bottom:40px;}
+    .purpose-heading .eyebrow{margin-bottom:14px;}
+    .purpose-heading h2{font-size:clamp(1.8rem,4vw,2.7rem);}
+    .purpose-heading p{margin-top:16px;color:var(--gray);}
+    .purpose-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+    .purpose-card{min-height:270px;padding:clamp(28px,5vw,52px);border:1px solid var(--border);border-radius:18px;background:var(--paper);box-shadow:0 12px 32px rgba(21,34,56,.06);}
+    .purpose-card.vision{background:var(--blue-tint);}
+    .purpose-card h2{margin:18px 0 14px;font-size:clamp(1.5rem,3vw,2rem);}
+    .purpose-card p{max-width:44ch;color:var(--ink-soft);font-size:1.05rem;}
+    .commitments{padding:clamp(64px,9vw,108px) 0;background:var(--paper-dim);}
+    .commitment-group + .commitment-group{margin-top:72px;}
+    .commitment-heading{max-width:680px;margin-bottom:36px;}
+    .commitment-heading .eyebrow{margin-bottom:14px;}
+    .commitment-heading h2{font-size:clamp(1.8rem,4vw,2.7rem);}
+    .commitment-heading p{margin-top:16px;color:var(--gray);}
+    .commitment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+    .commitment-card{padding:26px;background:var(--paper);border:1px solid var(--border);border-radius:14px;}
+    .commitment-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:18px;border-radius:12px;background:var(--blue-tint);font-size:1.3rem;}
+    .commitment-card h3{margin-bottom:10px;font:500 1.05rem/1.35 var(--display);}
+    .commitment-card p{color:var(--gray);font-size:.94rem;}
+    .closing{padding:48px 0;background:var(--paper-dim);border-top:1px solid var(--border);}
+    .closing-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+    .closing h2{font-size:clamp(1.4rem,3vw,2rem);}
+    .button{display:inline-block;padding:13px 22px;border-radius:999px;background:var(--blue);color:white;text-decoration:none;font-weight:600;}
+    .site-footer{padding:28px 0;color:var(--gray);font-size:.9rem;border-top:1px solid var(--border);}
+    @media(max-width:900px){.commitment-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:700px){.header-row{align-items:flex-start;flex-direction:column;padding-top:14px;padding-bottom:14px;}.purpose-grid{grid-template-columns:1fr;}.purpose-card{min-height:0;}.commitment-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="humax.html"><img src="logo.jpg" alt="Humax Pharma logo">Humax Pharma</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="mission-vision.html" aria-current="page">Mission &amp; Vision</a></li>
+          <li><a href="products.html">Our Products</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Our Purpose</span>
+        <h1>Guided by science. Focused on healthier lives.</h1>
+        <p>Our mission and vision shape how we develop dermatology, skin care, hair care and pediatric dermatology solutions for healthcare professionals and patients.</p>
+      </div>
+    </section>
+    <section class="purpose">
+      <div class="wrap">
+        <div class="purpose-heading">
+          <span class="eyebrow">Mission &amp; Vision</span>
+          <h2>A clear purpose for the care we create.</h2>
+          <p>We bring scientific rigor and quality together to support better health and address unmet medical needs.</p>
+        </div>
+        <div class="purpose-grid">
+          <article class="purpose-card">
+            <span class="eyebrow">Our Mission</span>
+            <h2>Develop evidence-based care.</h2>
+            <p>We develop advanced, evidence-based skin and hair care solutions with a commitment to scientific rigor and quality.</p>
+          </article>
+          <article class="purpose-card vision">
+            <span class="eyebrow">Our Vision</span>
+            <h2>Lead through quality care.</h2>
+            <p>To attain significant leadership by delivering superior-quality, cost-effective healthcare solutions that address unmet medical needs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="commitments">
+      <div class="wrap">
+        <div class="commitment-group">
+          <div class="commitment-heading">
+            <span class="eyebrow">Our Commitments</span>
+            <h2>What Sets Us Apart: Why Choose Us?</h2>
+            <p>Our values and commitments shape how we serve patients, support healthcare professionals and develop dependable solutions.</p>
+          </div>
+          <div class="commitment-grid">
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">🛡️</span><h3>Teamwork and Cooperation</h3><p>We collaborate across teams to serve patients and partners effectively.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">⚗️</span><h3>Honesty and Ethical Conduct</h3><p>Integrity and ethical conduct guide our decisions and relationships.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">🌿</span><h3>Reciprocal Respect</h3><p>We value and respect the people and communities we work with.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">💧</span><h3>Compassionate Leadership</h3><p>We lead with empathy and consideration for others.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">✋</span><h3>Accountability and Empowerment</h3><p>We encourage ownership and empower individuals to contribute.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">🔬</span><h3>Evidence-Based Innovation</h3><p>We apply scientific evidence and innovation to develop dependable skin and hair care solutions.</p></article>
+          </div>
+        </div>
+        <div class="commitment-group">
+          <div class="commitment-heading">
+            <span class="eyebrow">Our Pharmaceutical Commitments</span>
+            <h2>Values for a successful pharmaceutical organization.</h2>
+          </div>
+          <div class="commitment-grid">
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">💊</span><h3>Patient-First Focus</h3><p>Patient health and safety come first in every decision.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">🔬</span><h3>Innovation and Research Excellence</h3><p>We invest continuously in science and new formulations.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">✅</span><h3>Quality and Regulatory Compliance</h3><p>We are committed to GMP, safety and applicable global standards.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">🌍</span><h3>Accessibility and Affordability</h3><p>We aim to make dependable medicines reachable and affordable for all.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">♻️</span><h3>Sustainability and Social Responsibility</h3><p>We respect the environment and support our communities.</p></article>
+            <article class="commitment-card"><span class="commitment-icon" aria-hidden="true">📈</span><h3>Continuous Improvement</h3><p>We continuously learn and improve our work, products and processes.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="closing">
+      <div class="wrap closing-row">
+        <h2>Get to know the people behind our purpose.</h2>
+        <a class="button" href="about.html">Meet Humax Pharma</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Humax Pharmaceutical Pvt. Ltd.</div>
+  </footer>
+</body>
+</html>

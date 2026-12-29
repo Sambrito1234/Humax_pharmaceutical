@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Product details, compositions, sizes and prices for Humax Pharmaceutical products.">
+<title>Product details — Humax Pharma</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#152238;--ink-soft:#4b5768;--paper:#fff;--paper-dim:#f3f6fb;--border:#e4e9f2;--blue:#1f5fe0;--volt:#4f982f;--gray:#667085;--body:'Inter',sans-serif;--display:'Poppins',sans-serif;}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+button{font:inherit;}
+.site-header{height:74px;border-bottom:1px solid var(--border);background:var(--paper);}
+.header-inner{max-width:1180px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font:600 1.15rem var(--display);text-decoration:none;}
+.brand img{width:42px;height:42px;object-fit:contain;}
+.header-links{display:flex;gap:24px;color:var(--ink-soft);font-size:.92rem;}
+.header-links a{text-decoration:none;}
+.header-links a:hover{color:var(--blue);}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto;}
+.breadcrumbs{padding:24px 0;color:var(--gray);font-size:.88rem;}
+.breadcrumbs a{text-decoration:none;}
+.product-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(34px,7vw,88px);align-items:start;padding-bottom:72px;}
+.product-visual{position:sticky;top:24px;display:flex;align-items:center;justify-content:center;min-height:510px;padding:24px;border-radius:24px;background:#e4e4e7;}
+.product-visual img{width:100%;height:100%;max-height:510px;object-fit:contain;}
+.product-info{padding:20px 0;}
+.category{margin:0 0 12px;color:var(--gray);font-size:.9rem;}
+h1{margin:0;color:#101820;font:500 clamp(1.75rem,3vw,2.4rem)/1.3 var(--display);letter-spacing:-.02em;}
+.price{margin:18px 0 22px;font:600 1.65rem var(--display);}
+.summary{max-width:52ch;margin:0 0 26px;color:var(--ink-soft);}
+.detail-heading{margin:26px 0 10px;font:600 .9rem var(--body);}
+.variant-list{display:flex;gap:10px;flex-wrap:wrap;}
+.variant-list[hidden]{display:none;}
+.variant{padding:10px 15px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;}
+.variant[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);}
+.composition{margin:0;padding-left:20px;color:var(--ink-soft);}
+.composition li{padding:4px 0;}
+.actions{display:flex;gap:12px;margin-top:30px;}
+.action{min-height:52px;padding:12px 24px;border-radius:999px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;}
+.action-primary{flex:1;background:var(--volt);border:1px solid var(--volt);color:white;}
+.action-secondary{flex:1;background:white;border:1px solid #c9cdd2;color:var(--ink);}
+.action:hover{filter:brightness(.96);}
+.status{min-height:24px;margin-top:12px;color:var(--ink-soft);font-size:.9rem;}
+.notice{margin:0 0 12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;color:var(--ink-soft);font-size:.9rem;}
+.availability-note{margin-top:8px;color:var(--gray);font-size:.88rem;}
+.mobile-actions{display:none;}
+.mobile-actions[hidden]{display:none;}
+@media(max-width:760px){
+  .site-header{height:64px;}
+  .header-inner{padding:0 16px;}
+  .brand img{width:36px;height:36px;}
+  .header-links{gap:14px;font-size:.84rem;}
+  .wrap{width:min(100% - 32px,560px);}
+  .breadcrumbs{padding:18px 0 14px;}
+  .product-layout{grid-template-columns:1fr;gap:20px;padding-bottom:108px;}
+  .product-visual{position:relative;top:auto;min-height:0;aspect-ratio:1/1;padding:18px;border-radius:20px;}
+  .product-visual img{max-height:100%;}
+  .product-info{padding:0 0 8px;}
+  h1{font-size:1.55rem;}
+  .price{margin:12px 0 16px;font-size:1.45rem;}
+  .actions{display:none;}
+  .mobile-actions{position:fixed;z-index:5;right:0;bottom:0;left:0;display:flex;gap:8px;padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--border);background:rgba(255,255,255,.97);}
+  .mobile-actions .action{min-height:48px;padding:10px 12px;}
+  .status:not(:empty){position:fixed;z-index:6;right:16px;bottom:76px;left:16px;margin:0;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--paper);box-shadow:0 8px 24px rgba(21,34,56,.12);}
+}
+@media(max-width:360px){.header-links{gap:8px;font-size:.78rem;}.header-inner{padding:0 12px;}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="humax.html"><img src="logo.jpg" alt="">Humax</a>
+    <nav class="header-links" aria-label="Main navigation">
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="products.html">Products</a> &nbsp;›&nbsp; <a id="category-link" href="products.html"><span id="product-category">Products</span></a></nav>
+  <div id="product-not-found" class="notice" role="status" hidden>That product isn't available yet. <a href="products.html">Browse products</a>.</div>
+  <section class="product-layout" id="product-detail" aria-live="polite">
+    <div class="product-visual"><img id="product-image" alt=""></div>
+    <div class="product-info">
+      <p class="category" id="product-category-label">Moisturizers</p>
+      <h1 id="product-title"></h1>
+      <p class="price" id="product-price"></p>
+      <p class="summary" id="product-summary"></p>
+      <p class="detail-heading" id="variant-heading">Choose a product format</p>
+      <div class="variant-list" id="product-variants" role="group" aria-label="Available product options"></div>
+      <p class="detail-heading">Composition</p>
+      <ul class="composition" id="product-composition"></ul>
+      <p class="detail-heading">Available sizes</p>
+      <p id="product-sizes"></p>
+      <p class="availability-note" id="price-note" hidden></p>
+      <div class="actions">
+        <a class="action action-primary" id="buy-now" href="contact.html">Buy Now</a>
+        <button class="action action-secondary" type="button" data-add-to-cart>Add to Cart</button>
+      </div>
+      <p class="status" id="cart-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<div class="mobile-actions" id="mobile-product-actions" aria-label="Product actions">
+  <a class="action action-primary" id="mobile-buy-now" href="contact.html">Buy Now</a>
+  <button class="action action-secondary" type="button" data-add-to-cart>Add to Cart</button>
+</div>
+<script>
+const products = {
+  'ultralight-moisturizer': {
+    title: 'Ultralight Moisturizing Cream & Lotion',
+    category: 'Moisturizers',
+    categorySlug: 'moisturizers',
+    image: 'humaxproduct%20%20images/1.Utralight%20moisturizing%20cream%20and%20Lotion%20%20Creamides%201,3,6,Hyaluronic%20Acid,%20Niacinamide,%20shea%20butter,%20Cocoa%20butter150%20ml,%20150%20gm549-.jpeg.jpeg',
+    alt: 'Ultralight moisturizing cream and lotion pack',
+    summary: 'A moisturizing cream and lotion range. Select the format that suits you.',
+    variants: [{label: 'Lotion · 150 ml', price: 549}, {label: 'Cream · 150 g', price: 549}],
+    composition: ['Ceramides 1, 3 & 6', 'Hyaluronic Acid', 'Niacinamide', 'Shea butter', 'Cocoa butter']
+  },
+  'humax-soft-emollient': {
+    title: 'Humax Soft Emollient Cream & Lotion',
+    category: 'Moisturizers',
+    categorySlug: 'moisturizers',
+    image: 'humaxproduct%20%20images/02%20Humax%20Soft.jpg.jpeg',
+    alt: 'Humax Soft emollient cream and lotion pack',
+    summary: 'A moisturizer available in cream and lotion formats.',
+    variants: [{label: 'Lotion · 100 ml', price: 280}, {label: 'Cream · 150 g', price: 280}],
+    composition: ['White soft paraffin', 'Light liquid paraffin', 'Glycerin 15%']
+  },
+  'hair-growth-serum': {
+    title: 'Hair Growth & Anti-Hairfall Serum',
+    category: 'Hair Care',
+    categorySlug: 'hair-care',
+    image: 'humaxproduct%20%20images/08%20Trichonus.jpg.jpeg',
+    alt: 'Hair growth and anti-hairfall serum',
+    summary: 'Hair serum formulated with a blend of active ingredients.',
+    variants: [{label: '50 ml', price: 1399}],
+    composition: ['Capixyl', 'Redensyl', 'Follicusion', 'Procapil', 'Anagain', 'Baicapil']
+  },
+  'anti-dandruff-shampoo': {
+    title: 'Anti-Dandruff Shampoo',
+    category: 'Hair Care',
+    categorySlug: 'hair-care',
+    image: 'humaxproduct%20%20images/12%20Saponi%20Shampoo.jpg.jpeg',
+    alt: 'Anti-dandruff shampoo',
+    summary: 'Anti-dandruff shampoo with cleansing and conditioning ingredients.',
+    variants: [{label: '100 ml', price: 399}],
+    composition: ['Ketoconazole', 'ZPTO', 'Piroctone olamine', 'Ichthyol Pale', 'D-Panthenol']
+  },
+  'keratolytic-moisturizer': {
+    title: 'Keratolytic + Moisturizer',
+    category: 'Foot Care & PPK',
+    categorySlug: 'foot-care',
+    image: 'humaxproduct%20%20images/10%20KerazPP.jpg.jpeg',
+    alt: 'Keraz PP keratolytic and moisturizer',
+    summary: 'Foot care cream combining keratolytic and moisturizing ingredients.',
+    variants: [{label: '50 g', price: 423.5}],
+    composition: ['Salicylic acid', 'Glycolic acid', 'Sodium lactate', 'Urea', 'Light liquid paraffin', 'Glycerin', 'Propylene glycol']
+  },
+  'brightening-face-wash': {
+    title: 'Skin Brightening & Rejuvenating Face Wash',
+    category: 'Face Wash',
+    categorySlug: 'face-wash',
+    image: 'humaxproduct%20%20images/06%20CureOglow.jpg.jpeg',
+    alt: 'CureOglow skin brightening and rejuvenating face wash',
+    summary: 'A face wash with glycolic acid, salicylic acid, glycerin and vitamin E.',
+    variants: [{label: '150 ml', price: 438.9}],
+    composition: ['Glycolic acid', 'Salicylic acid', 'Glycerin', 'Vitamin E']
+  },
+  'skin-lightening-cream': {
+    title: 'Skin Lightening Cream',
+    category: 'Skin Lightening',
+    categorySlug: 'skin-lightening',
+    image: 'humaxproduct%20%20images/09%20Unge.jpg.jpeg',
+    alt: 'Skin lightening cream',
+    summary: 'Skin care cream with a blend of brightening ingredients.',
+    variants: [{label: '30 g', price: 599}],
+    composition: ['Niacinamide', 'Zinc PCA', 'Silymarin', 'Ptero White', 'Tetrahydrocurcumin', 'Glycolic acid', 'Ascorbic acid']
+  },
+  'baby-moisturizer': {
+    title: 'Baby Moisturizing Cream & Lotion',
+    category: 'Baby Care',
+    categorySlug: 'baby-care',
+    image: 'humaxproduct%20%20images/20%20Humax%20Baby.jpg.jpeg',
+    alt: 'Humax Baby moisturizing cream',
+    summary: 'Baby moisturizer available in cream and lotion formats.',
+    variants: [{label: 'Lotion · 100 ml', price: 399}, {label: 'Cream · 100 g', price: 399}],
+    composition: ['Oat milk extract', 'Ceramides 1, 3 & 6', 'Shea butter', 'Cocoa butter', 'Almond oil']
+  },
+  'baby-syndet-bar': {
+    title: 'Baby Syndet Moisturizing Bar',
+    category: 'Baby Care',
+    categorySlug: 'baby-care',
+    image: 'humaxproduct%20%20images/21%20Humax%20Baby%20Soap.jpg.jpeg',
+    alt: 'Baby syndet moisturizing bar',
+    summary: 'A moisturizing syndet bar for baby care.',
+    variants: [{label: '50 g', price: 143}],
+    composition: ['Vitamin C', 'Goat milk extract', 'Shea butter', 'Almond milk', 'Saffron']
+  },
+  'baby-massage-oil': {
+    title: 'Baby Massage Oil',
+    category: 'Baby Care',
+    categorySlug: 'baby-care',
+    image: 'humaxproduct%20%20images/22%20Humax%20Baby%20Oil.jpg.jpeg',
+    alt: 'Humax Baby massage oil',
+    summary: 'Baby massage oil made with extra virgin coconut oil.',
+    variants: [{label: '200 ml', price: 290}],
+    composition: ['Extra virgin coconut oil']
+  },
+  'tolnaftate-cream': {
+    title: 'Tolnaftate Cream',
+    category: 'Antifungals',
+    categorySlug: 'antifungals',
+    image: 'humaxproduct%20%20images/15%20Naftate.jpg.jpeg',
+    alt: 'Naftate tolnaftate cream',
+    summary: 'Topical cream containing tolnaftate.',
+    variants: [{label: '50 g', price: 121.88}],
+    composition: ['Tolnaftate']
+  },
+  'amorolfine-cream': {
+    title: 'Amorolfine Cream',
+    category: 'Antifungals',
+    categorySlug: 'antifungals',
+    image: 'humaxproduct%20%20images/16%20Amrolnus.jpg.jpeg',
+    alt: 'Amorolfine cream',
+    summary: 'Topical cream containing amorolfine.',
+    variants: [{label: '15 g', price: 128.7}],
+    composition: ['Amorolfine']
+  },
+  'terbinafine-tablet': {
+    title: 'Terbinafine 250 mg Tablet',
+    category: 'Antifungals',
+    categorySlug: 'antifungals',
+    image: 'Darmatology.png',
+    alt: 'Terbinafine 250 mg tablet',
+    summary: 'Oral tablet containing terbinafine.',
+    variants: [{label: '250 mg tablet · pack size not specified', price: 123.75}],
+    composition: ['Terbinafine 250 mg']
+  },
+  'ketoconazole-soap': {
+    title: 'Ketoconazole 2% Soap',
+    category: 'Soaps',
+    categorySlug: 'soaps',
+    image: 'humaxproduct%20%20images/19%20Saponi%20Soap.jpg.jpeg',
+    alt: 'Ketoconazole 2% soap',
+    summary: 'Medicated soap containing ketoconazole 2%.',
+    variants: [{label: '75 g', price: 155}],
+    composition: ['Ketoconazole 2%']
+  },
+  'salizoic-t-bar': {
+    title: 'Salizoic T Antibacterial Bar',
+    category: 'Soaps',
+    categorySlug: 'soaps',
+    image: 'humaxproduct%20%20images/23.SALIZOIC%20T.png',
+    alt: 'Salizoic T antibacterial bar',
+    summary: 'Antibacterial bar with triclosan, tea tree oil, aloe vera and glycerin.',
+    variants: [{label: '75 g', price: null}],
+    composition: ['Triclosan', 'Tea tree oil', 'Aloe vera', 'Glycerin'],
+    priceNote: 'Price not provided. Contact us for current pricing.'
+  },
+  'moisturizing-bar': {
+    title: 'Moisturizing Bar',
+    category: 'Soaps',
+    categorySlug: 'soaps',
+    image: 'humaxproduct%20%20images/21%20Humax%20Baby%20Soap.jpg.jpeg',
+    alt: 'Humax moisturizing bar',
+    summary: 'Moisturizing bar with vitamin C, almond oil, shea butter, honey and glycerin.',
+    variants: [{label: '75 g', price: 155.72}],
+    composition: ['Vitamin C', 'Almond oil', 'Shea butter', 'Honey', 'Glycerin']
+  },
+  'desnide-cream': {
+    title: 'Desnide Cream',
+    category: 'Topical Steroids',
+    categorySlug: 'topical-steroids',
+    image: 'humaxproduct%20%20images/18%20Desnide%20CREAM.jpg.jpeg',
+    alt: 'Desnide cream',
+    summary: 'Topical cream. Contact Humax for product information.',
+    variants: [{label: '10 g', price: 145.2}],
+    composition: []
+  },
+  'desnide-lotion': {
+    title: 'Desnide Lotion',
+    category: 'Topical Steroids',
+    categorySlug: 'topical-steroids',
+    image: 'humaxproduct%20%20images/17%20Desnide%20lOTION.jpg.jpeg',
+    alt: 'Desnide lotion',
+    summary: 'Topical lotion. Contact Humax for product information.',
+    variants: [{label: '30 ml', price: 140.63}],
+    composition: []
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const productId = params.get('product');
+const product = products[productId];
+const detail = document.getElementById('product-detail');
+if (!product) {
+  detail.hidden = true;
+  document.getElementById('product-not-found').hidden = false;
+  document.getElementById('mobile-product-actions').hidden = true;
+} else {
+  document.title = `${product.title} — Humax Pharma`;
+  document.getElementById('product-category').textContent = product.category;
+  document.getElementById('product-category-label').textContent = product.category;
+  document.getElementById('category-link').href = `products.html?category=${encodeURIComponent(product.categorySlug)}`;
+  document.getElementById('product-title').textContent = product.title;
+  const price = document.getElementById('product-price');
+  document.getElementById('product-summary').textContent = product.summary;
+  const image = document.getElementById('product-image');
+  image.src = product.image;
+  image.alt = product.alt;
+  const sizes = document.getElementById('product-sizes');
+  sizes.textContent = product.variants.map((variant) => {
+    const formattedPrice = variant.price === null
+      ? 'price not listed'
+      : `₹${variant.price.toLocaleString('en-IN', {minimumFractionDigits: Number.isInteger(variant.price) ? 0 : 2, maximumFractionDigits: 2})}`;
+    return `${variant.label} — ${formattedPrice}`;
+  }).join(' · ');
+  const priceNote = document.getElementById('price-note');
+  if (product.priceNote) {
+    priceNote.textContent = product.priceNote;
+    priceNote.hidden = false;
+  }
+  const composition = document.getElementById('product-composition');
+  if (!product.composition.length) {
+    composition.previousElementSibling.hidden = true;
+    composition.hidden = true;
+  }
+  product.composition.forEach((ingredient) => {
+    const item = document.createElement('li');
+    item.textContent = ingredient;
+    composition.appendChild(item);
+  });
+
+  let selectedVariant = product.variants[0];
+  const variantList = document.getElementById('product-variants');
+  if (product.variants.length === 1) {
+    document.getElementById('variant-heading').hidden = true;
+    variantList.hidden = true;
+  }
+  const buyNowLinks = [document.getElementById('buy-now'), document.getElementById('mobile-buy-now')];
+  const updatePrice = () => {
+    price.textContent = selectedVariant.price === null
+      ? 'Price on enquiry'
+      : `₹${selectedVariant.price.toLocaleString('en-IN', {minimumFractionDigits: Number.isInteger(selectedVariant.price) ? 0 : 2, maximumFractionDigits: 2})}`;
+  };
+  const updateBuyLinks = () => {
+    const query = new URLSearchParams({product: product.title, variant: selectedVariant.label});
+    const isPayable = selectedVariant.price !== null;
+    buyNowLinks.forEach((link) => {
+      link.href = isPayable ? 'cart.html' : `contact.html?${query.toString()}`;
+      link.textContent = isPayable ? 'Buy Now' : 'Enquire';
+    });
+    document.querySelectorAll('[data-add-to-cart]').forEach((button) => {
+      button.style.display = isPayable ? '' : 'none';
+    });
+  };
+  product.variants.forEach((variant, index) => {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.className = 'variant';
+    option.textContent = variant.label;
+    option.setAttribute('aria-pressed', String(index === 0));
+    option.addEventListener('click', () => {
+      selectedVariant = variant;
+      variantList.querySelectorAll('.variant').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button === option));
+      });
+      updatePrice();
+      updateBuyLinks();
+    });
+    variantList.appendChild(option);
+  });
+  updatePrice();
+  updateBuyLinks();
+
+  const addSelectedToCart = () => {
+    const status = document.getElementById('cart-status');
+    if (selectedVariant.price === null) {
+      status.textContent = 'This product is not available for online checkout. Please enquire for pricing.';
+      return false;
+    }
+    try {
+      const cart = JSON.parse(window.localStorage.getItem('humaxCart') || '[]');
+      if (!Array.isArray(cart) || cart.some((entry) => (
+        !entry
+        || typeof entry.productId !== 'string'
+        || typeof entry.title !== 'string'
+        || typeof entry.variant !== 'string'
+        || !Number.isFinite(entry.price)
+        || !Number.isInteger(entry.quantity)
+        || entry.quantity < 1
+        || entry.quantity > 20
+      ))) {
+        status.textContent = 'Your saved cart is invalid. Clear it from this browser and add products again.';
+        return false;
+      }
+      const item = cart.find((entry) => entry.productId === productId && entry.variant === selectedVariant.label);
+      if (item) {
+        if (item.quantity >= 20) {
+          status.textContent = 'The maximum quantity for this item is 20.';
+          return false;
+        }
+        item.quantity += 1;
+      } else {
+        cart.push({productId, title: product.title, variant: selectedVariant.label, price: selectedVariant.price, quantity: 1});
+      }
+      window.localStorage.setItem('humaxCart', JSON.stringify(cart));
+      status.textContent = `Added ${selectedVariant.label} to your cart.`;
+      return true;
+    } catch (error) {
+      status.textContent = 'Your cart could not be saved in this browser.';
+      return false;
+    }
+  };
+
+  document.querySelectorAll('[data-add-to-cart]').forEach((button) => {
+    button.addEventListener('click', () => { addSelectedToCart(); });
+  });
+  buyNowLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (selectedVariant.price === null) return;
+      event.preventDefault();
+      if (addSelectedToCart()) window.location.href = 'cart.html';
+    });
+  });
+}
+</script>
+</body>
+</html>
